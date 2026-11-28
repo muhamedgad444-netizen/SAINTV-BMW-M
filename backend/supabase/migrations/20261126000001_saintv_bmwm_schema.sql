@@ -48,6 +48,25 @@ alter table public.capsule_orders enable row level security;
 alter table public.newsletter_subscribers enable row level security;
 
 create policy "Public can read capsule products"
-  on public.capsule_products for select
+  on public.capsule_products
+  for select
   to anon, authenticated
   using (true);
+
+create policy "Customers can submit capsule orders"
+  on public.capsule_orders
+  for insert
+  to anon, authenticated
+  with check (total_egp >= 0 and total_usd >= 0);
+
+create policy "Authenticated staff can view capsule orders"
+  on public.capsule_orders
+  for select
+  to authenticated
+  using (true);
+
+create policy "Customers can subscribe to drop dispatches"
+  on public.newsletter_subscribers
+  for insert
+  to anon, authenticated
+  with check (length(email) > 3);

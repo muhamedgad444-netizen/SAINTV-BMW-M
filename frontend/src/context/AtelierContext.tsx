@@ -8,7 +8,7 @@ import {
   loadCapsuleOrdersLocal,
   submitCapsuleOrder,
   updateCapsuleOrderStatusLocal,
-} from '../lib/garageDb';
+} from '../lib/orderStore';
 import { audioEngine } from '../lib/audioEngine';
 import {
   CapsuleBagItem,

@@ -9,7 +9,7 @@ import { BmwCollabSection } from './sections/BmwCollabSection';
 import { CapsuleSection } from './sections/CapsuleSection';
 import { BranchesSection } from './sections/BranchesSection';
 import { Footer } from './components/Footer';
-import { GarageDrawer } from './components/GarageDrawer';
+import { BagDrawer } from './components/BagDrawer';
 import { CheckoutModal } from './components/CheckoutModal';
 import { AdminPage } from './pages/AdminPage';
 
@@ -86,7 +86,7 @@ export const App: React.FC = () => {
           <Route path="/" element={<MainCapsuleStorePage />} />
           <Route path="/admin" element={<AdminPage />} />
         </Routes>
-        <GarageDrawer />
+        <BagDrawer />
         <CheckoutModal />
         <GlobalPolishOverlays />
       </AtelierProvider>

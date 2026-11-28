@@ -1,6 +1,6 @@
 # SAINTV® × BMW M MOTORSPORT — AW26 Collaboration
 
-Contemporary streetwear and motorsport fashion flagship co-created between **SAINTV®** and **BMW M Motorsport**, split cleanly into **`frontend/`** and **`backend/`** workspaces.
+Contemporary streetwear and motorsport fashion flagship co-created between **SAINTV®** and **BMW M Motorsport**, organized cleanly into **`frontend/`** and **`backend/`** workspaces for easy developer handover and customization.
 
 ---
 
@@ -8,36 +8,52 @@ Contemporary streetwear and motorsport fashion flagship co-created between **SAI
 
 ```text
 SAINTV-BMW-M/
-├── frontend/          # React 18 + TypeScript + Vite 6 + Tailwind CSS storefront & admin desk
-│   ├── public/        # Capsule photography, limited drops, showroom & hero videos
-│   ├── src/           # Storefront sections, cart/checkout modals, /admin desk & state
-│   ├── .env.example   # Optional frontend Supabase variables
-│   └── package.json   # @saintv/frontend
-├── backend/           # Node.js + TypeScript REST API & inventory/order engine
-│   ├── src/           # HTTP server, catalog seed, validators & persistence layer
-│   ├── supabase/      # PostgreSQL / Supabase SQL migration schema
-│   ├── .env.example   # Backend port, CORS & optional Supabase service credentials
-│   └── package.json   # @saintv/backend
-├── vercel.json        # Vercel build & SPA routing config pointing to frontend/
+├── frontend/                  # React 18 + TypeScript + Vite 6 + Tailwind CSS storefront & admin desk
+│   ├── public/                # Capsule photography, limited drops, showroom & hero videos
+│   ├── src/
+│   │   ├── components/        # Navbar, BagDrawer, CheckoutModal, Footer
+│   │   ├── context/           # Global currency, cart, wishlist & order state (AtelierContext.tsx)
+│   │   ├── data/              # Single source of truth for products, bundles & branches (capsule.ts)
+│   │   ├── lib/               # WebAudio engine (audioEngine.ts) & API/Supabase client (orderStore.ts)
+│   │   ├── pages/             # Bosta fulfillment & order status desk (AdminPage.tsx)
+│   │   ├── sections/          # HeroSection, BmwCollabSection, CapsuleSection, BranchesSection
+│   │   └── types/             # Strict TypeScript interfaces (atelier.ts)
+│   ├── .env.example           # Optional VITE_API_URL & Supabase variables
+│   └── package.json           # @saintv/frontend
+├── backend/                   # Node.js + TypeScript REST API & inventory/order engine
+│   ├── src/                   # HTTP server, catalog seed, validators & persistence layer
+│   ├── supabase/              # PostgreSQL / Supabase SQL migration schema with RLS policies
+│   ├── .env.example           # Backend port, CORS & optional Supabase service credentials
+│   └── package.json           # @saintv/backend
+├── vercel.json                # Vercel build & SPA routing config pointing to frontend/
 └── README.md
 ```
 
 ---
 
-## Frontend (`frontend/`)
+## Developer Handover & Customization Guide
 
-React 18 + TypeScript + Vite 6 + Tailwind CSS + Framer Motion storefront (`@saintv/frontend`).
+A developer modifying this project for a client only needs to touch these well-isolated files:
 
-### Features
-- **Storefront (`/`)**: Campaign video hero, Web Audio sound engine, **BMW M3 GTR / M4 CSL** collaboration showcase, 10-piece AW26 capsule catalog, split PDP inspector with CM boxy size chart, and 1-click **"Complete The Fit"** bundling.
-- **Dual Currency & Egypt Logistics**: Instant `LE EGP ⇄ $ USD` currency toggle, **Bosta 24–48h Express** free-shipping progress bar, **New Cairo** & **Sheikh Zayed** flagship branch pickup, plus **InstaPay**, **COD**, and **ValU / Card** checkout.
-- **Fulfillment Desk (`/admin`)**: Live SKU/stock overview, gross revenue counter, and 1-click Bosta dispatch status progression.
+1. **Edit Products, Prices (`EGP` / `USD`), Stock, Sizing & Lookbook Bundles**
+   - Frontend catalog: `frontend/src/data/capsule.ts` (`CAPSULE_GARMENTS`, `LOOKBOOK_FITS`, `EGYPT_BRANCHES`, `FREE_BOSTA_THRESHOLD_EGP`)
+   - Backend catalog seed: `backend/src/catalogSeed.ts`
+2. **Edit Brand Colors, Fonts & Pill Button Styles**
+   - Design tokens (`:root` variables `--sn2-concrete`, `--coddi-obsidian`, `--coddi-red`, `--coddi-paper`) and utility classes live in `frontend/src/index.css` and `frontend/tailwind.config.js`.
+3. **Swap Hero Videos, Showroom Clips & Product Photography**
+   - Replace media files inside `frontend/public/media/`, `frontend/public/capsule/`, or `frontend/public/limited/`.
+   - Hero slides and video controls live in `frontend/src/sections/HeroSection.tsx`; the BMW M3 GTR collaboration showcase lives in `frontend/src/sections/BmwCollabSection.tsx`.
+4. **Modify Checkout, Payment Methods or Shipping Rules**
+   - Checkout form & InstaPay / Bosta COD / ValU options: `frontend/src/components/CheckoutModal.tsx`
+   - Order persistence (LocalStorage + optional REST API + optional Supabase): `frontend/src/lib/orderStore.ts`
 
-### Run Frontend
+---
+
+## Run Frontend (`frontend/`)
 
 ```bash
 cd frontend
-cp .env.example .env   # Optional: add VITE_SUPABASE_URL & VITE_SUPABASE_PUBLISHABLE_KEY
+cp .env.example .env   # Optional: set VITE_API_URL or VITE_SUPABASE_URL
 npm install
 npm run dev
 ```
@@ -48,11 +64,9 @@ npm run dev
 
 ---
 
-## Backend (`backend/`)
+## Run Backend (`backend/`)
 
-Zero-framework Node.js (`node:http`) + TypeScript REST API (`@saintv/backend`). Uses **Supabase PostgreSQL** when configured, or falls back automatically to an atomic local JSON store (`backend/data/store.json`). Can also serve `frontend/dist` in production.
-
-### Run Backend
+Zero-framework Node.js (`node:http`) + TypeScript REST API (`@saintv/backend`). Uses **Supabase PostgreSQL** when configured, or falls back automatically to an atomic local JSON store (`backend/data/store.json`).
 
 ```bash
 cd backend
