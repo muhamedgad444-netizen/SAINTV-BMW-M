@@ -1,15 +1,22 @@
 # Dependencies
 node_modules/
+**/node_modules/
 
-# Build output
+# Build & bundler cache
 dist/
+**/dist/
 dist-ssr/
+.vite/
+**/.vite/
 *.local
 
 # Environment variables
 .env
 .env.*
 !.env.example
+**/.env
+**/.env.*
+!**/.env.example
 
 # Runtime data & logs
 backend/data/
